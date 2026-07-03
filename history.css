@@ -1,0 +1,120 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #fff9c4;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+}
+
+.history-container {
+    background: #ffeb3b;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    font-size: 48px;
+    font-family: sans-serif;
+    font-weight: bolder;
+}
+
+#clear-history {
+    background:#e80d0de4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 55px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+#clear-history:hover {
+    background: #b71c1c;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #ffeb3b;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+    position: relative;
+}
+
+li:hover {
+    transform: scale(1.05);
+}
+
+a {
+    color: #ff5722;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.time {
+    display: block;
+    font-size: 12px;
+    color: gray;
+    margin-top: 5px;
+}
+
+.remove-history {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #000000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+.remove-history:hover {
+    background: #b71c1c;
+}
+
+#back-to-browser {
+    background-color: #e80d0de4;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 15px;
+    position: absolute;
+    top: 50px;
+    left: 40px; 
+}
+
+#back-to-browser:hover {
+    background-color: #ebe174;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode #back-to-browser {
+    background-color: #222; 
+    color: white;
+    border: 1px solid white;
+}
+
+.dark-mode #back-to-browser:hover {
+    background-color: #333;
+    box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.2);
+}

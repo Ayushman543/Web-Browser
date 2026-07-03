@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📌 My Bookmarks</title>
+    <link rel="stylesheet" href="bookmarks.css">
+</head>
+
+<body>
+
+    <div class="emoji left">😊</div>
+    <div class="emoji right">😊</div>
+
+    <h2 class="bookm">📌 My Bookmarks</h2>
+
+    <input type="text" id="bookmarkInput" placeholder="Enter website URL">
+    <button onclick="addBookmark()">➕ Add Bookmark</button>
+
+    <div class="bookmark-container">
+        <ul id="bookmarkList"></ul>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">⬅ Back to Browser</button>
+
+    <script src="bookmarks.js"></script>
+
+
+</body>
+
+</html>

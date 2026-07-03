@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rampart+One&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+.hanging-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 120px;
+}
+
+.rope {
+    width: 1.5px;
+    height: 40px;
+    background: #FFD700;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.top-circle {
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+h2 {
+    font-family: 'Rampart One', cursive;
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5), -3px -3px 10px rgba(255, 255, 255, 0.2);
+    color: #FFD700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: inline-block;
+    position: relative;
+    animation: swing 3s infinite ease-in-out;
+    transition: text-shadow 0.3s, transform 0.3s;
+}
+
+h2:hover {
+    text-shadow: 2px 20px 30px #50300a;
+    transform: scale(1.1);
+}
+
+@keyframes swing {
+    0% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(5deg);
+    }
+}
+
+.wave-line {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 120px;
+    height: 8px;
+    background: red;
+    border-radius: 20px;
+    transform: translateX(-50%);
+    animation: wave 1s infinite ease-in-out;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0px);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+.browser-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    margin: auto;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+
+.browser-container:hover {
+    transform: scale(1.05);
+}
+
+.browser-container::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, blue, transparent);
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+}
+
+.browser-container:hover::before {
+    left: 100%;
+    opacity: 1;
+    transition: all 0.8s ease-in-out;
+}
+
+
+input {
+    width: 70%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transition: all 0.3s ease-in-out;
+    outline: none;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    border-radius: 5px;
+    background: #81C784;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.bookmark-container {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.bookmark-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: white;
+    transition: transform 0.3s;
+}
+
+.bookmark-btn:hover {
+    transform: scale(1.2);
+    background-color: rgb(194, 95, 194);
+}
+
+.bookmark-btn:hover+.bookmark-label {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.bookmark-label {
+    position: absolute;
+    top: 35px;
+    right: 5px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    font-weight: bold;
+    color: brown;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 10px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(10px);
+}
+
+.leaf {
+    position: absolute;
+    width: 50px;
+    opacity: 0.7;
+    animation: fall 5s infinite linear;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode .browser-container {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode input {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.dark-mode button {
+    background: #444;
+    color: white;
+}
+.incognito-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: inline-block;
+    text-align: center;
+}
+
+#incognito-toggle {
+    background: black;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: transform 0.3s;
+}
+
+#incognito-toggle:hover {
+    transform: scale(1.1);
+}
+
+.incognito-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 16px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.incognito-container:hover .incognito-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(5px);
+}
+#back-button, #forward-button {
+    padding: 12px;
+    font-size: 16px;
+    border: 3px solid transparent;
+    border-radius: 5px;
+    background: #81C784;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+
+#back-button:hover, #forward-button:hover {
+    border-image: linear-gradient(90deg, red, blue, yellow, green, purple, cyan, red);
+    border-image-slice: 1;
+    animation: borderAnimation 2s linear infinite;
+}
+
+
+.dark-mode #back-button, 
+.dark-mode #forward-button {
+    background: #444; 
+    color: white;
+}
+
+
+.dark-mode #back-button:hover, 
+.dark-mode #forward-button:hover {
+    border-image: linear-gradient(90deg, red, blue, yellow, green, purple, cyan, red);
+    border-image-slice: 1;
+    animation: borderAnimation 2s linear infinite;
+}
+
+
+@keyframes borderAnimation {
+    0% { border-image-source: linear-gradient(0deg, red, blue, yellow, green, purple, cyan, red); }
+    25% { border-image-source: linear-gradient(90deg, blue, yellow, green, purple, cyan, red, blue); }
+    50% { border-image-source: linear-gradient(180deg, yellow, green, purple, cyan, red, blue, yellow); }
+    75% { border-image-source: linear-gradient(270deg, green, purple, cyan, red, blue, yellow, green); }
+    100% { border-image-source: linear-gradient(360deg, purple, cyan, red, blue, yellow, green, purple); }
+}
+#search-button{
+    border-radius: 55px;
+}
+#searchQuery{
+    border-radius: 60px;
+}
+#voice-search-button{
+    border-radius: 55px;
+}
+
+.top-right-container {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 80px; 
+    z-index: 100; 
+}
+.bookmark-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.tabs button {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 25px; 
+    transition: background 0.3s ease-in-out, transform 0.2s;
+}
+
+.tabs button:hover {
+    background-color: #45a049;
+    transform: scale(1.05); 
+}
+
+.history-container {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 300px;
+    height: 250px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.history-container h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+#history-list {
+    list-style: none;
+    padding: 0;
+}
+
+#history-list li {
+    cursor: pointer;
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+#history-list li:hover {
+    background: #f5f5f5;
+}
+
+.dark-mode .tabs button {
+    background-color: #222;
+    color: white;
+    border: 1px solid white;
+}
+.dark-mode .tabs button:hover{
+    background-color: #333;
+}
+#history-button {
+    position: absolute;
+    top: 12px;
+    left: 100px; 
+    background-color: #4CAF50; 
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    border-radius: 20px;
+}
+
+#history-button:hover {
+    background-color: #45a049; 
+    transform: scale(1.05);
+}
+
+
+.dark-mode #history-button {
+    background-color: #222; 
+    color: white;
+    border: 1px solid white;
+}
+
+.dark-mode #history-button:hover {
+    background-color: #333;
+}
+
+@media (max-width: 450px) {
+    #dark-mode-toggle{
+        margin-top: 15vh;
+    }
+    .browser-container{
+        margin-top: 10vh;
+    }
+    .buku{
+        margin-top: 15vh;
+    }
+    .wave-line{
+        margin-bottom: -10vh;
+    }
+    .tabs{
+        margin-right: -23vh;
+    }
+    .bookmark-btn{
+        margin-bottom: -15vh;
+    }
+    #history-button{
+        margin-left: -5vw;
+    }
+    
+}

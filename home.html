@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Buku Browser</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+    
+    <div class="incognito-container">
+        <button id="incognito-toggle" onclick="openIncognito()">😶‍🌫️</button>
+        <div class="incognito-label">Incognito Mode</div>
+    </div>
+    
+    <button id="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+
+    <div class="hanging-container">
+        <div class="rope"></div>
+        <div class="top-circle"></div>
+        <h2 class="buku">🌿 Buku Browser</h2>
+        <div class="wave-line"></div>
+    </div>
+
+   
+    <div class="browser-container">
+        <input type="text" id="searchQuery" placeholder="Search anything..." />
+        <button id="voice-search-button" onclick="startVoiceSearch()">🎤</button>
+        <button id="search-button" onclick="search()">🔍</button>
+        <div>
+            
+            <button id="back-button" onclick="goBack()">⬅ Back</button>
+            <button id="forward-button" onclick="goForward()">Forward ➡</button>
+        </div>
+    </div>
+
+    <div class="top-right-container">
+        <div class="tabs">
+            <button onclick="addTab()">➕ New Tab</button>
+        </div>
+        <div class="bookmark-container">
+            <button class="bookmark-btn" onclick="openBookmarks()">🔖</button>
+            <div class="bookmark-label">Bookmarks</div>
+        </div>
+    </div>
+    
+    <div id="tab-content"></div>
+
+    <button id="history-button" onclick="openHistory()">📜 History</button>
+
+    <script src="home.js"></script>
+</body>
+
+</html>
